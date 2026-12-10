@@ -27,7 +27,8 @@ main() {
     }
 
     new=$(tr -d '[:space:]' < "$tmp/VERSION")
-    old=$(tr -d '[:space:]' < "$VDIR/VERSION" 2>/dev/null || true)
+    old=""
+    [ -r "$VDIR/VERSION" ] && old=$(tr -d '[:space:]' < "$VDIR/VERSION")
     case "$new" in ''|*[!0-9]*) echo "Bad version in download"; exit 1 ;; esac
     case "$old" in *[!0-9]*) old="" ;; esac
 
