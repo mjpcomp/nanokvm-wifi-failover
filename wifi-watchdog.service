@@ -1,0 +1,11 @@
+[Unit]
+Description=NanoKVM WiFi failover watchdog
+After=network.target
+
+[Service]
+KillMode=process
+ExecStart=/usr/local/bin/wifi-watchdog.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
