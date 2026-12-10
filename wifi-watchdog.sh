@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
+VERSION=20261210001
 IFACE=wlan0
 CHECK=15
 FAILS_MAX=4
 COOLDOWN=180
 BOOT_GRACE=120
 
+logger -t wifi-watchdog "version $VERSION started"
 sleep "$BOOT_GRACE"
 fails=0
 while true; do

@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Interactively add a WiFi network to /etc/wpa_supplicant.conf
+VERSION=20261210001
 CONF=/etc/wpa_supplicant.conf
 IFACE=wlan0
 
+[ "$1" = "--version" ] && { echo "wifi-add $VERSION"; exit 0; }
 [ "$(id -u)" = 0 ] || { echo "Run as root"; exit 1; }
 [ -f "$CONF" ] || { echo "$CONF not found"; exit 1; }
 
